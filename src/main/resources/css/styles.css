@@ -1,0 +1,61 @@
+.root {
+    -fx-font-family: "Segoe UI";
+}
+
+.chart {
+    -fx-min-height: 300;
+    -fx-max-height: infinity;
+    -fx-background-color: white;
+}
+
+.chart-series-line[data-series-name*="Точное решение"] {
+    -fx-stroke: #ff0000;
+    -fx-stroke-width: 3px;
+}
+
+.chart-series-line[data-series-name*="Метод Эйлера"] {
+    -fx-stroke: #0000ff;
+    -fx-stroke-width: 2px;
+}
+
+.chart-series-line[data-series-name*="Метод Рунге-Кутта"] {
+    -fx-stroke: #00aa00;
+    -fx-stroke-width: 2px;
+}
+
+.chart-series-line[data-series-name*="Метод Милна"] {
+    -fx-stroke: #ff8000;
+    -fx-stroke-width: 2px;
+}
+
+.chart-line-symbol {
+    -fx-background-color: transparent;
+    -fx-padding: 0px;
+    -fx-shape: "";
+}
+
+.chart-plot-background {
+    -fx-background-color: white;
+}
+
+.axis {
+    -fx-tick-label-fill: black;
+    -fx-tick-label-font-size: 12px;
+}
+
+.axis-label {
+    -fx-text-fill: black;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.chart-legend {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+}
+
+.chart-legend-item {
+    -fx-text-fill: black;
+    -fx-font-size: 12px;
+}

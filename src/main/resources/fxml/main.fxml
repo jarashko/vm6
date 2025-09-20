@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ru.ifmo.cs.controller.MainController"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Уравнение:"/>
+        <ComboBox fx:id="equationCombo" prefWidth="200"/>
+    </HBox>
+
+    <VBox spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Начальные условия:" prefWidth="150"/>
+            <Label text="x0:"/>
+            <TextField fx:id="x0Field" text="0.0" prefWidth="80"/>
+            <Label text="y0:"/>
+            <TextField fx:id="y0Field" text="1.0" prefWidth="80"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Интервал [x0, xn]:" prefWidth="150"/>
+            <Label text="xn:"/>
+            <TextField fx:id="xnField" text="1.0" prefWidth="80"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Шаг h:" prefWidth="150"/>
+            <TextField fx:id="hField" text="0.1" prefWidth="80"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Точность ε:" prefWidth="150"/>
+            <TextField fx:id="epsField" text="0.001" prefWidth="80"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="10">
+        <Button text="Рассчитать" onAction="#handleCalculate"/>
+        <Button fx:id="plotButton" text="Построить график (Python)" onAction="#handlePlot"/>
+        <Button fx:id="jfreeChartButton" text="Построить график (JFreeChart)" onAction="#handleJFreeChart"/>
+    </HBox>
+
+    <TabPane fx:id="tabPane" prefHeight="400">
+        <Tab text="Результаты">
+            <TableView fx:id="resultTable" prefHeight="350"/>
+        </Tab>
+        <Tab text="Графики">
+            <LineChart fx:id="chart" prefHeight="350">
+                <xAxis>
+                    <NumberAxis label="x"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="y"/>
+                </yAxis>
+            </LineChart>
+        </Tab>
+    </TabPane>
+</VBox>
